@@ -36,7 +36,7 @@ export function Sidebar() {
               className={cn(
                 "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "bg-emerald-50 text-emerald-600"
+                  ? "bg-[#218ecf]/10 text-[#218ecf]"
                   : "text-gray-500 hover:bg-gray-100 hover:text-gray-900"
               )}
             >

@@ -10,6 +10,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Saferun",
   description: "Safety incident and report management for safety engineers",
+  icons: {
+    icon: "/favi-con.png",
+    apple: "/favi-con.png",
+  },
 };
 
 export default function RootLayout({
