@@ -12,7 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "/reports", label: "Dashboard", icon: BarChart3 },
+  { href: "/dashboard", label: "Dashboard", icon: BarChart3 },
   { href: "/incidents", label: "Incidents", icon: AlertTriangle },
   { href: "/tasks", label: "Tasks", icon: CheckSquare },
   { href: "/settings", label: "Settings", icon: Settings },

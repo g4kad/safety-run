@@ -6,7 +6,7 @@ import { AlertTriangle, BarChart3, CheckSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "/reports", label: "Dashboard", icon: BarChart3 },
+  { href: "/dashboard", label: "Dashboard", icon: BarChart3 },
   { href: "/incidents", label: "Incidents", icon: AlertTriangle },
   { href: "/tasks", label: "Tasks", icon: CheckSquare },
 ];
