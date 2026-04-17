@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { TaskDetailDialog, type TaskDetail } from "@/components/tasks/task-detail-dialog";
+import { Toast } from "@/components/ui/toast";
 
 const tasks: TaskDetail[] = [
   { id: "TSK-001", title: "Inspect Zone B drainage after spill", assignedTo: "James Okafor", assignedBy: "Kristofer", status: "in_progress", dueDate: "Apr 18, 2026", relatedIncident: "INC-001" },
@@ -26,16 +27,26 @@ const statusColors: Record<string, string> = {
 
 function AssignTaskDialog() {
   const [open, setOpen] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setOpen(false);
+    setShowToast(true);
+  }
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-600 transition-colors">
-        + Task
-      </DialogTrigger>
-      <DialogContent showCloseButton={false} className="bg-white border-gray-200 text-gray-900 sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle className="text-gray-900">Assign New Task</DialogTitle>
-        </DialogHeader>
-        <form className="space-y-4 mt-2">
+    <>
+      <Toast message="Task successfully added" show={showToast} onHide={() => setShowToast(false)} />
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger className="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-600 transition-colors">
+          + Task
+        </DialogTrigger>
+        <DialogContent showCloseButton={false} className="bg-white border-gray-200 text-gray-900 sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-gray-900">Assign New Task</DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleSubmit} className="space-y-4 mt-2">
           <div className="space-y-1.5">
             <Label className="text-gray-700">Task Title</Label>
             <Input placeholder="What needs to be done?" className="border-gray-200 placeholder:text-gray-400" />
@@ -79,8 +90,9 @@ function AssignTaskDialog() {
             <Button type="submit" className="bg-emerald-500 hover:bg-emerald-600 text-white">Assign Task</Button>
           </div>
         </form>
-      </DialogContent>
-    </Dialog>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
